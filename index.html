@@ -1,6 +1,6 @@
-<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Villa Oliva RC4 · 橄榄庄园</title>
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Villa Oliva RC6 · 橄榄庄园</title>
 <style>body{margin:0;color:#fff;background:#bfdcec;font:14px system-ui}canvas{display:block;touch-action:none}header,footer,nav{position:fixed;left:4%;text-shadow:0 1px 6px #2238}header{top:5%;pointer-events:none}strong{font:italic 44px Georgia;display:block}small{letter-spacing:4px}nav{bottom:5%;background:#182e2be8;border-radius:24px;padding:5px;display:flex;max-width:90%;overflow:auto}button{white-space:nowrap;border:none;color:white;background:none;padding:10px 15px;border-radius:24px;cursor:pointer}button:hover{background:#ffffff25}.on{background:#fff6dc!important;color:#283831}footer{bottom:14%;pointer-events:none}#reset{position:fixed;right:4%;top:5%;background:#20342faa}@media(max-width:700px){strong{font-size:30px}footer{font-size:12px}}nav{left:3%;bottom:3%;max-width:93%;flex-wrap:wrap;border-radius:14px}button{padding:9px 12px}header,footer{left:3%;background:#172b29b8;padding:8px 15px;border-radius:8px}strong{font-size:26px}small{letter-spacing:2px;font-size:10px}footer{bottom:auto;top:5%;left:50%;transform:translateX(-50%);font-size:12px}@media(max-width:940px){footer{display:none}button{padding:6px 9px}header{top:2%}}</style>
-<header><small>橄榄庄园　 /　 法式住宅</small><strong>Villa Oliva II · RC4</strong></header><footer></footer><nav></nav><button id=reset>↺　复位</button><style>
+<header><small>橄榄庄园　 /　 法式住宅</small><strong>Villa Oliva II · RC6</strong></header><footer></footer><nav></nav><button id=reset>↺　复位</button><style>
 html,body{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none}
 [hidden]{display:none!important}body{--ink:#162e29ed;--sand:#fff1cf}header,footer,nav,#reset,#modes,#guide,#hint,#mobile button,dialog{background:var(--ink);backdrop-filter:blur(9px);border:1px solid #ffffff21}
 nav,header,footer,#modes,#guide,#hint,#mobile,#reset{position:fixed;z-index:3}
@@ -17,8 +17,28 @@ header,#reset,#modes{top:max(15px,env(safe-area-inset-top))}header{left:2%}#rese
 <div id="guide" hidden><span id="where"></span><button id="back">‹</button><button id="pause">暂停</button><button id="next">›</button><input type="range" min="0" max="1000" value="0" aria-label="游览进度"><button id="speed">1×</button></div>
 <div id="hint" hidden></div>
 <div id="mobile"><div id="pad"><div id="nub"></div></div><button id="fast">快走</button></div>
-<dialog id="info"><h3>橄榄庄园 · 参观指南</h3><p>拖动观察，双指捏合缩放，双指平移模型。底栏可左右滑动，点击房间定位。</p><p>自由探索时用左侧摇杆移动，右侧拖动环顾。电脑用 WASD 或方向键，按住 Shift 快走。沿前门进入，顺楼梯上下楼。点击房间可直接前往。</p><p>一键游览支持暂停、拖动进度、前后站与调速。空格暂停，Esc 退出。游览中点击自由探索可原地接管。</p><button onclick="this.parentNode.close()">知道了</button></dialog>
-<dialog id="xrbox"><h3>沉浸式 VR</h3><p id="support">检测中…</p><p>左摇杆移动，右摇杆分段转向，右扳机短距传送。A 键开始或暂停导览，B 键返回探索。导览按站点切换，头部可自由观察。用头显系统菜单退出。</p><button id="freeVR" disabled>自由探索</button><button id="autoVR" disabled>定点导览</button><button onclick="this.parentNode.close()">关闭</button></dialog>
+<dialog id="info"><h3>橄榄庄园 · 参观指南</h3><p>拖动观察，双指捏合缩放，双指平移模型。底栏可左右滑动，点击房间定位。</p><p>自由探索时用左侧摇杆移动，右侧拖动环顾。电脑用 WASD 移动，↑ ↓ 抬头和低头，← → 左右转向，可同时移动和转向，按住 Shift 快走。沿前门进入，顺楼梯上下楼。点击房间可直接前往。</p><p>一键游览支持暂停、拖动进度、前后站与调速。空格暂停，Esc 退出。游览中点击自由探索可原地接管。</p><button onclick="this.parentNode.close()">知道了</button></dialog>
+<dialog id="xrbox"><h3>沉浸式 VR</h3><p id="support">检测中…</p><p>左摇杆移动，右摇杆左右转向、上下微调视高，右扳机短距传送。A 键开始或暂停导览，B 键返回探索。导览按站点切换，头部可自由观察。用头显系统菜单退出。</p><button id="freeVR" disabled>自由探索</button><button id="autoVR" disabled>定点导览</button><button onclick="this.parentNode.close()">关闭</button></dialog>
+<style>
+#lensBtn,#lensPanel{position:fixed;right:2%;z-index:6;color:#fff;background:#152f2cf5;border:1px solid #ffffff38;box-shadow:0 4px 20px #10201d30}
+#lensBtn{top:74px;padding:8px 16px}#lensPanel{top:121px;width:min(290px,84vw);padding:15px;border-radius:16px;max-height:calc(100dvh - 230px);overflow:auto;touch-action:pan-y}
+#lensPanel h3{font:600 15px system-ui;margin:0 0 9px;color:#f6dfac}
+#lensPanel label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px;font-size:13px;margin:6px 0}
+#lensPanel input{grid-column:1/3;width:100%;margin:0;accent-color:#e5c081;height:25px;touch-action:none}
+#lensPanel output{font:13px monospace;color:#f6dfac}
+#lensPanel button{background:#ffffff18;padding:6px 12px}
+#lensPanel div{display:flex;gap:6px;justify-content:space-between}
+@media(max-width:950px),(max-height:560px){#lensBtn{top:auto;bottom:78px;right:10px}body.walk #lensBtn{bottom:195px}#lensPanel{top:auto;bottom:78px;max-height:calc(100dvh - 165px);right:8px}body:has(#lensPanel:not([hidden])) #lensBtn{display:none}#lensPanel label{margin:1px 0}#lensPanel input{height:22px}}
+</style>
+<button id="lensBtn" aria-expanded="false">视角</button>
+<section id="lensPanel" hidden>
+<h3 id="lensTitle">调整视角</h3>
+<label><span id="azName">方向</span><output id="azVal"></output><input id="az" type="range" min="-180" max="180" step="1"></label>
+<label><span id="elName">俯仰</span><output id="elVal"></output><input id="el" type="range" min="-84" max="84" step="1"></label>
+<label><span id="heightName">视高</span><output id="heightVal"></output><input id="heightCam" type="range" min="0.9" max="1.95" step=".01"></label>
+<label>垂直视场角<output id="angleVal"></output><input id="angleCam" type="range" min="25" max="105" step="1"></label>
+<div><button id="levelCam">平视</button><button id="defaultCam">恢复默认</button><button id="closeCam">完成</button></div>
+</section>
 <script>/**
  * @license
  * Copyright 2010-2023 Three.js Authors
@@ -442,10 +462,42 @@ s.time=duration;add(s.pos,s.pos,3.9,i,s.focus);p=s.pos
 function sample(t){let f=track.find(f=>t<f.start+f.time)||track.at(-1),u=T.MathUtils.clamp((t-f.start)/f.time,0,1),x=f.a[0]+(f.b[0]-f.a[0])*u,z=f.a[1]+(f.b[1]-f.a[1])*u,n=f.a[2]!==f.b[2]&&z< -4.36?1:f.a[2]
 return {f,n,p:new V(x,altitude(n,x,z),z)}}
 
+const rad=Math.PI/180,wrapDeg=x=>Math.atan2(Math.sin(x),Math.cos(x))/rad
+let eyeHeight=1.58,guideYaw=0,guidePitch=0,vrLift=0,savedCam=null
+function captureCam(){savedCam={yaw,pitch,sp:sp.clone(),target:target.clone(),fov:C.fov}}
+function refreshLens(){
+ if($('lensPanel').hidden)return
+ let outer=mode==='model',guide=mode==='tour'
+ $('lensTitle').textContent=outer?'模型视角':guide?'游览视角 · 相对路线':'第一人称视角'
+ $('azName').textContent=outer?'环绕方向':guide?'左右偏转':'朝向'
+ $('elName').textContent=outer?'俯视角':guide?'俯仰偏转':'俯仰角'
+ $('el').min=outer?1:-84;$('el').max=outer?89:84
+ $('heightName').textContent=outer?'观察距离':'视高'
+ let r=$('heightCam');r.min=outer?1:.9;r.max=outer?104:1.95;r.step=outer?.1:.01
+ let a=wrapDeg(outer?sp.theta:guide?guideYaw:yaw),b=(outer?Math.PI/2-sp.phi:guide?guidePitch:pitch)/rad,h=outer?sp.radius:eyeHeight
+ $('az').value=a;$('el').value=b;r.value=h;$('angleCam').value=C.fov
+ $('azVal').textContent=Math.round(a)+'°';$('elVal').textContent=Math.round(b)+'°';$('heightVal').textContent=h.toFixed(outer?1:2)+' m';$('angleVal').textContent=Math.round(C.fov)+'°'
+ $('levelCam').textContent=outer?'俯视':'平视'
+}
+function setLens(open){if(!open&&document.activeElement?.type==='range')document.activeElement.blur();$('lensPanel').hidden=!open;$('lensBtn').setAttribute('aria-expanded',String(open));refreshLens()}
+$('lensBtn').onclick=()=>setLens($('lensPanel').hidden)
+$('closeCam').onclick=()=>setLens(false)
+function lensUpdate(){dirty=true;reflectionTime=-1e6;C.updateProjectionMatrix();refreshLens()}
+$('az').oninput=()=>{let v=+$('az').value*rad;if(mode==='model')sp.theta=v;else if(mode==='tour')guideYaw=v;else yaw=v;lensUpdate()}
+$('el').oninput=()=>{let v=+$('el').value*rad;if(mode==='model')sp.phi=P/2-v;else if(mode==='tour')guidePitch=v;else pitch=v;lensUpdate()}
+$('heightCam').oninput=()=>{let v=+$('heightCam').value;if(mode==='model')sp.radius=v;else eyeHeight=v;lensUpdate()}
+$('angleCam').oninput=()=>{C.fov=+$('angleCam').value;lensUpdate()}
+$('levelCam').onclick=()=>{if(mode==='model')sp.phi=rad;else if(mode==='tour')guidePitch=T.MathUtils.clamp(-pitch,-1.46,1.46);else pitch=0;lensUpdate()}
+$('defaultCam').onclick=()=>{
+ eyeHeight=1.58;guideYaw=guidePitch=0
+ if(mode==='model'){view(idx)}else{C.fov=innerWidth<innerHeight?83:74;if(mode!=='tour'&&savedCam){yaw=savedCam.yaw;pitch=savedCam.pitch}}
+ lensUpdate()}
+
 function repaint(){dirty=true}
 function resetMotion(){held={};joy=[0,0];rush=false;drag.clear();$('nub').style.transform='';$('fast').classList.remove('on')}
 function switchMode(m){
- mode=m;resetMotion();paused=false
+ if(mode==='tour'&&m==='walk'){yaw+=guideYaw;pitch=T.MathUtils.clamp(pitch+guidePitch,-1.47,1.47)}
+guideYaw=guidePitch=0;mode=m;resetMotion();paused=false
  document.body.classList.toggle('walk',m==='walk'||m==='room')
  $('guide').hidden=m!=='tour';$('hint').hidden=m!=='walk'
  $('roam').textContent=m==='walk'?'结束探索':'自由探索';$('tour').textContent=m==='tour'?'退出游览':'一键游览'
@@ -458,21 +510,23 @@ function switchMode(m){
  R.shadowMap.needsUpdate=true;dirty=true
  document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',j===idx&&m!=='tour'))
 }
-function face(point){let d=point.clone().sub(eye);d.y-=1.58;yaw=Math.atan2(d.x,-d.z);pitch=Math.atan2(d.y,Math.hypot(d.x,d.z))}
+function face(point){let d=point.clone().sub(eye);d.y-=eyeHeight;yaw=Math.atan2(d.x,-d.z);pitch=Math.atan2(d.y,Math.hypot(d.x,d.z))}
 function locate(p,f){level=p[2];eye.set(p[0],altitude(level,p[0],p[1]),p[1]);face(f);dirty=true}
-function view(i,walking=false){
+function view(i,walking=false){applyView(i,walking);captureCam();refreshLens()}
+function applyView(i,walking=false){
  idx=i;let [name,x,y,z,a,h,d,m]=views[i]
  if(walking&&(m===3||m===0)){switchMode('walk');if(m===0){let s=stations[[0,2,1][i]];locate(s.pos,s.focus)}else locate(snap(y>4?1:0,x,z),new V(a,h,d))
- $('hint').textContent=coarse?'左摇杆移动 · 拖动环顾 · 沿楼梯上下楼':'WASD 移动 · 拖动环顾 · Shift 快走 · Esc 退出';return}
+ $('hint').textContent=coarse?'左摇杆移动 · 拖动环顾 · 沿楼梯上下楼':'WASD 移动 · 方向键环顾 · Shift 快走 · Esc 退出';return}
  switchMode(m===3?'room':'model')
  G[0].visible=G[1].visible=m!==2;G[2].visible=m!==1;G[3].visible=m!==1&&m!==2
  S.background.set(m===1||m===2?0xc8d1c9:0xbddded)
- ft.textContent=m===3?'拖动环顾 · WASD 移动 · 滚轮缩放':'拖动旋转 · 滚轮缩放 · 右键平移'
+ ft.textContent=m===3?'方向键或拖动环顾 · WASD 移动 · 滚轮缩放':'方向键或拖动旋转 · 滚轮缩放 · 右键平移'
  if(m===3){locate(snap(y>4?1:0,x,z),new V(a,h,d));bounce.intensity=.48;bounce.position.set(i===12?-.55:Math.sign(x)*5.27,y+1.04,z<0?-2.84:2.84)}
  else{target.set(a,h,d);sp.setFromVector3(new V(x,y,z).sub(target));if(C.aspect<1.23)sp.radius*=Math.min(2.9,1.23/C.aspect)}
 }
 views.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>view(i,mode==='walk');nav.append(b)})
-function walk(){if(mode==='walk')return view(idx)
+function walk(){startWalk();captureCam();refreshLens()}
+function startWalk(){if(mode==='walk')return view(idx)
  if(mode==='room'||mode==='tour'){let keep=level;switchMode('walk');level=keep;$('hint').textContent='自由探索 · 沿楼梯上下楼'}
  else if(idx===4||idx===3){switchMode('walk');locate(stations[idx===4?9:3].pos,new V(0,idx===4?5:2,idx===4?4:0));$('hint').textContent='自由探索 · 沿楼梯上下楼'}
  else view(idx,true)}
@@ -492,7 +546,7 @@ $('pause').onclick=pause;$('speed').onclick=()=>{rate=({1:1.5,1.5:2,2:.75,'.75':
 slider.oninput=()=>{clock=Number(slider.value)*duration/1000;guidePose(0,true)}
 $('help').onclick=()=>$('info').showModal()
 $('roam').onclick=walk;$('tour').onclick=tour;$('reset').onclick=()=>{if(mode==='tour'){clock=0;guidePose(0,true)}else view(idx,mode==='walk'&&idx!==3&&idx!==4)}
-function zoom(f){if(mode==='model')sp.radius=T.MathUtils.clamp(sp.radius*f,1,104);else{C.fov=T.MathUtils.clamp(C.fov*f,39,98);C.updateProjectionMatrix()}dirty=true}
+function zoom(f){if(mode==='model')sp.radius=T.MathUtils.clamp(sp.radius*f,1,104);else{C.fov=T.MathUtils.clamp(C.fov*f,25,105);C.updateProjectionMatrix()}dirty=true}
 function pan(dx,dy){target.add(new V(-dx,dy,0).applyQuaternion(C.quaternion).multiplyScalar(sp.radius/innerHeight*.8))}
 canvas.oncontextmenu=e=>e.preventDefault()
 canvas.onpointerdown=e=>{if(mode==='tour'&&!paused&&clock<duration)pause();canvas.setPointerCapture(e.pointerId);drag.set(e.pointerId,[e.clientX,e.clientY])}
@@ -502,6 +556,7 @@ canvas.onpointermove=e=>{
  let [x,y]=prev,X=e.clientX,Y=e.clientY,dx=X-x,dy=Y-y;drag.set(id,[X,Y])
  if(drag.size>=2){let [u,v]=[...drag].find(t=>t[0]!==id)[1];zoom(Math.max(10,Math.hypot(x-u,y-v))/Math.max(10,Math.hypot(X-u,Y-v)));if(mode==='model')pan(dx*.5,dy*.5)}
  else if(mode==='model'){if(e.buttons===2)pan(dx,dy);else{sp.theta-=dx*.005;sp.phi=T.MathUtils.clamp(sp.phi-dy*.005,.012,1.553)}}
+ else if(mode==='tour'){guideYaw+=dx*.0047;guidePitch=T.MathUtils.clamp(guidePitch-dy*.0047,-1.46,1.46)}
  else{yaw+=dx*.0047;pitch=T.MathUtils.clamp(pitch-dy*.0047,-1.47,1.47)}dirty=true}
 canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(.001*e.deltaY))}
 let padId=null
@@ -511,20 +566,37 @@ $('pad').onpointermove=e=>{if(padId===e.pointerId)stick(e)}
 $('pad').onlostpointercapture=()=>{joy=[0,0];padId=null;$('nub').style.transform=''}
 $('fast').onclick=()=>{rush=!rush;$('fast').classList.toggle('on',rush)}
 window.onkeydown=e=>{if(document.querySelector('dialog[open]')||activeXR)return
-let k=e.key.toLowerCase();if(k==='escape')view(idx)
+let k=e.key.toLowerCase();if(k==='escape'){if(!$('lensPanel').hidden)setLens(false);else view(idx)}
 if(k===' '&&mode==='tour'){e.preventDefault();if(!e.repeat)pause();return}
-if(k.startsWith('arrow'))e.preventDefault();held[k]=true}
+if(e.altKey||e.metaKey||e.ctrlKey)return
+if(k.startsWith('arrow')){
+ if(e.target?.type==='range')return
+ e.preventDefault()
+ if(!held[k]&&!e.repeat)turnKeys(.022,k)
+}
+held[k]=true}
+function turnKeys(dt,tap){
+ const down=k=>Number(tap?tap===k:!!held[k])
+ let x=down('arrowright')-down('arrowleft'),y=down('arrowup')-down('arrowdown')
+ if(!x&&!y)return
+ let speed=dt*rad/Math.hypot(x,y)
+ x*=85*speed;y*=61*speed
+ if(mode==='model'){sp.theta+=x;sp.phi=T.MathUtils.clamp(sp.phi-y,.01745,1.553)}
+ else if(mode==='tour'){guideYaw+=x;guidePitch=T.MathUtils.clamp(guidePitch+y,-1.46,1.46)}
+ else{yaw+=x;pitch=T.MathUtils.clamp(pitch+y,-1.46,1.46)}
+ dirty=true
+}
 window.onkeyup=e=>delete held[e.key.toLowerCase()]
 window.onblur=()=>{resetMotion();if(mode==='tour'&&!paused)pause()}
 function drive(right,front,angle,step){let scale=step/Math.max(1,Math.hypot(right,front));move((Math.cos(angle)*right+Math.sin(angle)*front)*scale,(Math.sin(angle)*right-Math.cos(angle)*front)*scale)}
 function update(dt){
  if(mode==='model'){C.position.copy(target).add(new V().setFromSpherical(sp));C.lookAt(target);return}
  if(mode==='tour'&&!paused){clock=Math.min(duration,clock+dt*rate);guidePose(dt);if(clock>=duration){paused=true;$('pause').textContent='重播'}}
- else if(mode!=='tour'){let key=(a,b)=>held[a]||held[b]?1:0
- drive(key('d','arrowright')-key('a','arrowleft')+joy[0],key('w','arrowup')-key('s','arrowdown')-joy[1],yaw,dt*(rush||held.shift?3.16:1.66))}
- C.position.copy(eye);C.position.y+=1.58;C.rotation.set(pitch,-yaw,0,'YXZ')
+ else if(mode!=='tour'){let key=k=>held[k]?1:0
+ drive(key('d')-key('a')+joy[0],key('w')-key('s')-joy[1],yaw,dt*(rush||held.shift?3.16:1.66))}
+ C.position.copy(eye);C.position.y+=eyeHeight;C.rotation.set(T.MathUtils.clamp(pitch+guidePitch,-1.47,1.47),-yaw-guideYaw,0,'YXZ')
 }
-function resize(){if(activeXR)return;R.setPixelRatio(Math.min(devicePixelRatio,coarse?1.16:1.6));R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();if(mode==='model')view(idx);else C.updateProjectionMatrix();dirty=true}
+function resize(){if(activeXR)return;R.setPixelRatio(Math.min(devicePixelRatio,coarse?1.16:1.6));R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();dirty=true}
 window.onresize=resize
 
 // WebXR. Only move the camera parent, never the tracked pose.
@@ -545,7 +617,7 @@ async function beginVR(auto){
  let session;vrRestore=idx
  try{
  session=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor']})
- $('xrbox').close();switchMode('walk');activeXR=session;vrTour=auto;vrHold=false;vrTime=0;vrIndex=0;latched={};align=true
+ $('xrbox').close();switchMode('walk');activeXR=session;vrLift=0;vrTour=auto;vrHold=false;vrTime=0;vrIndex=0;latched={};align=true
  locate(stations[0].pos,stations[0].focus);vrYaw=yaw;vrPoint=null
  R.xr.setReferenceSpaceType('local-floor');R.xr.setFramebufferScaleFactor(.78)
  await R.xr.setSession(session);session.addEventListener('end',restoreVR,{once:true});last=0
@@ -576,6 +648,7 @@ function frameVR(dt,frame){
  let axes=pad.axes,stickVal=v=>Math.abs(v||0)<.19?0:v,x=stickVal(axes.length>=4?axes[2]:axes[0]),z=stickVal(axes.length>=4?axes[3]:axes[1])
  if(source.handedness==='left'&&!vrTour)drive(x,-z,headAngle+vrYaw,dt*1.37)
  if(source.handedness==='right'||source.handedness==='none'){
+ if(edge('lift',Math.abs(z)>.7&&Math.abs(x)<.5))vrLift=T.MathUtils.clamp(vrLift-Math.sign(z)*.1,-.35,.45)
  if(edge('snap',Math.abs(x)>.65))vrYaw+=Math.sign(x)*Math.PI/6
  if(edge('a',!!pad.buttons[4]?.pressed)){if(vrTour)vrHold=!vrHold;else{vrTour=true;vrIndex=0;vrHold=false;vrTime=0;align=true}}
  if(edge('b',!!pad.buttons[5]?.pressed)){vrTour=false;vrHold=false}
@@ -587,14 +660,14 @@ function frameVR(dt,frame){
  if(jump&&aim){eye.copy(aim);level=vrLevel}
  mark.visible=!!aim&&!vrTour;if(aim)mark.position.copy(aim)
  let offset=local.clone().applyAxisAngle(new V(0,1,0),-vrYaw)
- rig.rotation.y=-vrYaw;eye.y=altitude(level,eye.x,eye.z);rig.position.set(eye.x-offset.x,eye.y,eye.z-offset.z);rig.updateMatrixWorld(true)
+ rig.rotation.y=-vrYaw;eye.y=altitude(level,eye.x,eye.z);rig.position.set(eye.x-offset.x,eye.y+vrLift,eye.z-offset.z);rig.updateMatrixWorld(true)
  R.render(S,C)
 }
 function frame(now,xrFrame){
  let dt=last?Math.min(.075,(now-last)*.001):0;last=now
  if(activeXR){if(xrFrame)frameVR(dt,xrFrame);return}
- if(!dirty&&mode==='model')return
- update(dt);if(!dirty)return
+ turnKeys(dt);if(!dirty&&mode==='model')return
+ update(dt);if(!dirty)return;refreshLens()
  if(now-reflectionTime>(coarse?105:60)||mode==='model'||R.shadowMap.needsUpdate){updateReflection();reflectionTime=now}
  R.render(S,C);dirty=false}
 resize();view(0);R.setAnimationLoop(frame)
