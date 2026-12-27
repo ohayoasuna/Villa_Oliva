@@ -1,4 +1,4 @@
-# Villa Oliva · V2 RC4
+# Villa Oliva · V2 RC6
 
 An interactive two-storey French villa built with Three.js r149. The self-contained index.html includes the garden, pool, interiors, 13 camera presets and a 14-stop tour.
 
