@@ -1,6 +1,6 @@
-<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Villa Oliva RC6.1 PICO · 橄榄庄园</title>
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Villa Oliva RC6.2 PICO · 橄榄庄园</title>
 <style>body{margin:0;color:#fff;background:#bfdcec;font:14px system-ui}canvas{display:block;touch-action:none}header,footer,nav{position:fixed;left:4%;text-shadow:0 1px 6px #2238}header{top:5%;pointer-events:none}strong{font:italic 44px Georgia;display:block}small{letter-spacing:4px}nav{bottom:5%;background:#182e2be8;border-radius:24px;padding:5px;display:flex;max-width:90%;overflow:auto}button{white-space:nowrap;border:none;color:white;background:none;padding:10px 15px;border-radius:24px;cursor:pointer}button:hover{background:#ffffff25}.on{background:#fff6dc!important;color:#283831}footer{bottom:14%;pointer-events:none}#reset{position:fixed;right:4%;top:5%;background:#20342faa}@media(max-width:700px){strong{font-size:30px}footer{font-size:12px}}nav{left:3%;bottom:3%;max-width:93%;flex-wrap:wrap;border-radius:14px}button{padding:9px 12px}header,footer{left:3%;background:#172b29b8;padding:8px 15px;border-radius:8px}strong{font-size:26px}small{letter-spacing:2px;font-size:10px}footer{bottom:auto;top:5%;left:50%;transform:translateX(-50%);font-size:12px}@media(max-width:940px){footer{display:none}button{padding:6px 9px}header{top:2%}}</style>
-<header><small>橄榄庄园　 /　 法式住宅</small><strong>Villa Oliva II · RC6.1 PICO</strong></header><footer></footer><nav></nav><button id=reset>↺　复位</button><style>
+<header><small>橄榄庄园　 /　 法式住宅</small><strong>Villa Oliva II · RC6.2 PICO</strong></header><footer></footer><nav></nav><button id=reset>↺　复位</button><style>
 html,body{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none}
 [hidden]{display:none!important}body{--ink:#162e29ed;--sand:#fff1cf}header,footer,nav,#reset,#modes,#guide,#hint,#mobile button,dialog{background:var(--ink);backdrop-filter:blur(9px);border:1px solid #ffffff21}
 nav,header,footer,#modes,#guide,#hint,#mobile,#reset{position:fixed;z-index:3}
@@ -13,7 +13,7 @@ header,#reset,#modes{top:max(15px,env(safe-area-inset-top))}header{left:2%}#rese
 @media(max-height:500px){header,footer{display:none}#guide,#hint{top:60px}#mobile{bottom:65px}#pad{width:90px;height:90px}nav{bottom:5px}#modes,#reset{top:5px}}
 @media(max-width:420px){button{font-size:12px;padding:6px 8px}#reset{font-size:0}#reset:after{content:"复位";font-size:12px}#hint{white-space:normal;width:max-content;max-width:88%}}
 </style>
-<div id="modes"><button id="roam">自由探索</button><button id="tour">一键游览</button><button id="vr">PICO VR</button><button id="help">?</button></div>
+<div id="modes"><button id="roam">自由探索</button><button id="tour">一键游览</button><button id="vr">PICO VR 6.2</button><button id="help">?</button></div>
 <div id="guide" hidden><span id="where"></span><button id="back">‹</button><button id="pause">暂停</button><button id="next">›</button><input type="range" min="0" max="1000" value="0" aria-label="游览进度"><button id="speed">1×</button></div>
 <div id="hint" hidden></div>
 <div id="mobile"><div id="pad"><div id="nub"></div></div><button id="fast">快走</button></div>
@@ -616,7 +616,7 @@ const statusVR=document.createElement('div')
 statusVR.style.cssText='display:none;position:fixed;bottom:145px;left:5%;max-width:85%;z-index:30;padding:12px;background:#173631;color:white;border-radius:12px;pointer-events:none'
 document.body.append(statusVR)
 function report(msg){
- statusVR.textContent='PICO · '+msg;statusVR.style.display='block'
+ statusVR.textContent='PICO 6.2 · '+msg;statusVR.style.display='block'
  try{localStorage.setItem('villaPicoLog',statusVR.textContent)}catch{}
 }
 function miniVilla(){
@@ -647,42 +647,94 @@ function failVR(code,e){
  problem=code+' · '+(e?.message||e?.name||'');report(problem)
  if(activeXR)activeXR.end().catch(()=>{})
 }
+let xrRenderer=null,legacy=null,profile=0,waitFrames=0,badFrames=0,detail='',historyXR=[],xrBegin=0
+function diagnostic(s){historyXR.push(s);historyXR=historyXR.slice(-32);report(s)}
+function hex(n){return '0x'+Number(n).toString(16).toUpperCase()}
+function errors(gl){let list=[];for(let i=0;i<6;i++){let e=gl.getError();if(!e)break;list.push(hex(e))}return list.join(',')}
+async function setupLayer(s){
+ stage='配置图层 '+(profile+1);diagnostic(stage)
+ let renderer=R
+ if(profile===1){
+  if(!legacy){
+   const cv=document.createElement('canvas'),ctx=cv.getContext('webgl',{xrCompatible:true,alpha:true,depth:true,stencil:false,antialias:false})
+   if(!ctx||!ctx.getExtension('ANGLE_instanced_arrays'))throw Error('WebGL1 实例绘制不可用')
+   legacy=new T.WebGLRenderer({canvas:cv,context:ctx,alpha:true,antialias:false})
+   legacy.outputEncoding=T.sRGBEncoding
+  }
+  renderer=legacy
+ }
+ let gl=renderer.getContext()
+ if(gl.makeXRCompatible&&!gl.getContextAttributes()?.xrCompatible)await gl.makeXRCompatible()
+ if(activeXR!==s)return
+ xrRenderer=renderer;renderer.autoClear=false;renderer.shadowMap.enabled=false;renderer.xr.enabled=false
+ let options=profile===0?{alpha:true,antialias:false,depth:true,stencil:false,framebufferScaleFactor:.6}:profile===1?{alpha:true,antialias:false,depth:true,framebufferScaleFactor:.5}:{antialias:false,depth:true}
+ layer=new XRWebGLLayer(s,gl,options)
+ s.updateRenderState({baseLayer:layer,depthNear:.06,depthFar:110})
+ waitFrames=badFrames=frameCount=started=0;lastXR=performance.now();stage='等待图层 '+(profile+1);diagnostic(stage)
+ s.requestAnimationFrame(xrTick)
+}
+async function retryLayer(e){
+ let s=activeXR;if(!s||problem)return
+ let info='P'+(profile+1)+' '+stage+' '+(e?.message||e)
+ diagnostic(info)
+ if(profile>=2){failVR('XR',Error(historyXR.filter(x=>/^P[123] /.test(x)).join(' / ')));return}
+ profile++
+ try{await setupLayer(s)}catch(err){if(activeXR===s)retryLayer(err)}
+}
 function paintXR(pose,calibrate){
- let gl=R.getContext()
- if(gl.isContextLost())throw Error('WebGL 上下文已丢失')
- xrTarget.scissorTest=false;xrTarget.viewport.set(0,0,layer.framebufferWidth,layer.framebufferHeight)
- R.setRenderTargetFramebuffer(xrTarget,layer.framebuffer);R.setRenderTarget(xrTarget)
- if(frameCount<4&&gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('XR 帧缓冲不可用')
- R.setClearColor(calibrate?0x347cc9:0xa7cde0,1);R.clear(true,true,true)
+ let r=xrRenderer,gl=r.getContext()
+ if(gl.isContextLost())throw Error('context lost')
+ const fb=layer.framebuffer,w=layer.framebufferWidth,h=layer.framebufferHeight
+ if(!fb||!w||!h)throw Error('missing FBO '+w+'x'+h)
+ let probe=frameCount<=3||drawn===0&&!calibrate||frameCount%120===0
+ if(probe)errors(gl)
+ // Keep the opaque framebuffer bound for the entire XR callback. No Three render target.
+ r.state.bindFramebuffer(gl.FRAMEBUFFER,fb)
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fb)
+ if(probe&&gl.getParameter(gl.FRAMEBUFFER_BINDING)!==fb)throw Error('bind '+errors(gl))
+ r.state.setScissorTest(false);r.state.viewport(new T.Vector4(0,0,w,h))
+ r.state.buffers.depth.setMask(true);r.state.buffers.color.setMask(true)
+ r.setClearColor(calibrate?0x347cc9:0xa7cde0,1);r.clear(true,true,false)
+ if(probe){let code=errors(gl);if(code)throw Error('clear '+code+' FBO '+hex(gl.checkFramebufferStatus(gl.FRAMEBUFFER))+' '+w+'x'+h)}
  if(calibrate&&frameCount===1){
  let t=pose.transform;ring.position.set(0,0,-1.7).applyQuaternion(new T.Quaternion().copy(t.orientation)).add(new V().copy(t.position));ring.quaternion.copy(t.orientation)}
+ let rect=new T.Vector4()
  for(let v of pose.views){
- let port=layer.getViewport(v);if(!port||!port.width||!port.height)throw Error('无双眼视口')
- xrTarget.viewport.set(port.x,port.y,port.width,port.height);xrTarget.scissor.copy(xrTarget.viewport);xrTarget.scissorTest=true;R.setRenderTarget(xrTarget)
+ let port=layer.getViewport(v);if(!port||!port.width||!port.height)throw Error('viewport')
+ rect.set(port.x,port.y,port.width,port.height)
+ r.state.viewport(rect);r.state.scissor(rect);r.state.setScissorTest(true)
  stereo.matrix.fromArray(v.transform.matrix)
  if(!calibrate)stereo.matrix.premultiply(rig.matrixWorld)
  stereo.matrixWorldNeedsUpdate=true
  stereo.projectionMatrix.fromArray(v.projectionMatrix);stereo.projectionMatrixInverse.copy(stereo.projectionMatrix).invert()
- R.render(calibrate?checkScene:lite,stereo)}
- if(drawn<3||frameCount%120===0){let err=gl.getError();if(err)throw Error('GL '+err)}
+ r.render(calibrate?checkScene:lite,stereo)
+ if(probe){let code=errors(gl);if(code)throw Error('draw '+v.eye+' '+code+' FBO '+hex(gl.checkFramebufferStatus(gl.FRAMEBUFFER)))}}
+ r.state.setScissorTest(false)
  if(!calibrate)drawn++
 }
 function xrTick(now,frame){
- if(!activeXR||frame.session!==activeXR||problem)return
+ let s=activeXR;if(!s||frame.session!==s||problem)return
  try{
- let dt=lastXR?Math.min(.07,(now-lastXR)/1000):0;lastXR=now
+ let dt=lastXR?Math.max(0,Math.min(.07,(now-lastXR)/1000)):0;lastXR=now
+ if(s.renderState.baseLayer!==layer||!layer.framebuffer){
+ if(++waitFrames>90)throw Error('baseLayer timeout')
+ s.requestAnimationFrame(xrTick);return}
  let pose=frame.getViewerPose(space)
  if(pose&&pose.views.length){
  missing=0;frameCount++
- if(frameCount===1){started=now;stage='双眼校准';report(stage)}
- if(now-started<1450)paintXR(pose,true)
- else{if(!lite){stage='加载模型';report(stage);lite=miniVilla()}
- frameVR(dt,frame,pose)
- if(drawn===1){stage='已提交场景 · '+pose.views.length+' 眼';report(stage)}}
- }else if(++missing>240)throw Error('头显未返回定位姿态')
- activeXR.requestAnimationFrame(xrTick)
- }catch(e){failVR(stage,e)}
+ if(frameCount===1){started=now;stage='双眼校准 P'+(profile+1);diagnostic(stage)}
+ if(now-started<1500||frameCount<3)paintXR(pose,true)
+ else{if(!lite){stage='加载模型';diagnostic(stage);lite=miniVilla()}
+ stage='场景绘制 P'+(profile+1);frameVR(dt,frame,pose)
+ if(drawn===1)diagnostic(stage+' · '+pose.views.length+' 眼')}
+ badFrames=0
+ }else if(++missing>240)throw Error('头显定位超时')
+ s.requestAnimationFrame(xrTick)
+ }catch(e){
+ if(++badFrames<4&&waitFrames<90&&missing<240){if(!drawn&&stage.startsWith("双眼"))frameCount=0;s.requestAnimationFrame(xrTick)}
+ else retryLayer(e)}
 }
+
 async function beginVR(auto){
  if(activeXR)return
  vrRestore=idx;problem='';stage='申请会话';frameCount=lastXR=missing=started=drawn=0
@@ -694,24 +746,18 @@ async function beginVR(auto){
  locate(stations[0].pos,stations[0].focus);vrYaw=yaw
  stage='初始化图层';report(stage)
  watch=setInterval(()=>{if(activeXR===session&&session.visibilityState!=='hidden'&&performance.now()-(lastXR||begin)>11000)failVR(stage,Error('超过 11 秒未收到帧'))},1500)
- const begin=performance.now(),gl=R.getContext()
- if(gl.makeXRCompatible&&!gl.getContextAttributes()?.xrCompatible)await gl.makeXRCompatible()
- if(activeXR!==session)return
- layer=new XRWebGLLayer(session,gl,{alpha:false,antialias:false,depth:true,stencil:false,framebufferScaleFactor:.65})
- session.updateRenderState({baseLayer:layer,depthNear:.06,depthFar:110})
+ const begin=performance.now();profile=0;historyXR=[];lastXR=begin
  stage='定位空间';report(stage)
  try{space=await session.requestReferenceSpace('local-floor');offsetY=0}
  catch{space=await session.requestReferenceSpace('local');offsetY=1.58}
  if(activeXR!==session)return
- xrTarget=new T.WebGLRenderTarget(layer.framebufferWidth,layer.framebufferHeight,{encoding:T.sRGBEncoding,depthBuffer:true,stencilBuffer:false});xrTarget.isXRRenderTarget=true
- R.shadowMap.enabled=false;R.autoClear=false;R.xr.enabled=false;stage='等待头显首帧';report(stage)
- session.requestAnimationFrame(xrTick)
+ try{await setupLayer(session)}catch(e){if(activeXR===session)await retryLayer(e)}
  }catch(e){if(activeXR)failVR(stage,e);else{$('support').textContent=stage+' · '+e.message;report($('support').textContent)}}
 }
 
 function restoreVR(){
  clearInterval(watch);activeXR=null;R.setRenderTarget(null);R.autoClear=true;R.shadowMap.enabled=!/Pico|Android/i.test(navigator.userAgent);R.xr.enabled=true
- if(xrTarget)R.properties.remove(xrTarget)
+ if(legacy)legacy.setRenderTarget(null);xrRenderer=null
  xrTarget=space=layer=null;mark.visible=false;rig.position.set(0,0,0);rig.rotation.set(0,0,0);rig.updateMatrixWorld(true)
  R.shadowMap.needsUpdate=true;view(vrRestore);resize();last=0
  report(problem||stage+' · 场景帧 '+drawn)
