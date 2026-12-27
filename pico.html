@@ -1,6 +1,6 @@
-<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Villa Oliva RC6.2 PICO · 橄榄庄园</title>
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Villa Oliva RC6.3 PICO · 橄榄庄园</title>
 <style>body{margin:0;color:#fff;background:#bfdcec;font:14px system-ui}canvas{display:block;touch-action:none}header,footer,nav{position:fixed;left:4%;text-shadow:0 1px 6px #2238}header{top:5%;pointer-events:none}strong{font:italic 44px Georgia;display:block}small{letter-spacing:4px}nav{bottom:5%;background:#182e2be8;border-radius:24px;padding:5px;display:flex;max-width:90%;overflow:auto}button{white-space:nowrap;border:none;color:white;background:none;padding:10px 15px;border-radius:24px;cursor:pointer}button:hover{background:#ffffff25}.on{background:#fff6dc!important;color:#283831}footer{bottom:14%;pointer-events:none}#reset{position:fixed;right:4%;top:5%;background:#20342faa}@media(max-width:700px){strong{font-size:30px}footer{font-size:12px}}nav{left:3%;bottom:3%;max-width:93%;flex-wrap:wrap;border-radius:14px}button{padding:9px 12px}header,footer{left:3%;background:#172b29b8;padding:8px 15px;border-radius:8px}strong{font-size:26px}small{letter-spacing:2px;font-size:10px}footer{bottom:auto;top:5%;left:50%;transform:translateX(-50%);font-size:12px}@media(max-width:940px){footer{display:none}button{padding:6px 9px}header{top:2%}}</style>
-<header><small>橄榄庄园　 /　 法式住宅</small><strong>Villa Oliva II · RC6.2 PICO</strong></header><footer></footer><nav></nav><button id=reset>↺　复位</button><style>
+<header><small>橄榄庄园　 /　 法式住宅</small><strong>Villa Oliva II · RC6.3 PICO</strong></header><footer></footer><nav></nav><button id=reset>↺　复位</button><style>
 html,body{overflow:hidden;overscroll-behavior:none;user-select:none;touch-action:none}
 [hidden]{display:none!important}body{--ink:#162e29ed;--sand:#fff1cf}header,footer,nav,#reset,#modes,#guide,#hint,#mobile button,dialog{background:var(--ink);backdrop-filter:blur(9px);border:1px solid #ffffff21}
 nav,header,footer,#modes,#guide,#hint,#mobile,#reset{position:fixed;z-index:3}
@@ -13,12 +13,12 @@ header,#reset,#modes{top:max(15px,env(safe-area-inset-top))}header{left:2%}#rese
 @media(max-height:500px){header,footer{display:none}#guide,#hint{top:60px}#mobile{bottom:65px}#pad{width:90px;height:90px}nav{bottom:5px}#modes,#reset{top:5px}}
 @media(max-width:420px){button{font-size:12px;padding:6px 8px}#reset{font-size:0}#reset:after{content:"复位";font-size:12px}#hint{white-space:normal;width:max-content;max-width:88%}}
 </style>
-<div id="modes"><button id="roam">自由探索</button><button id="tour">一键游览</button><button id="vr">PICO VR 6.2</button><button id="help">?</button></div>
+<div id="modes"><button id="roam">自由探索</button><button id="tour">一键游览</button><button id="vr">PICO VR 6.3</button><button id="help">?</button></div>
 <div id="guide" hidden><span id="where"></span><button id="back">‹</button><button id="pause">暂停</button><button id="next">›</button><input type="range" min="0" max="1000" value="0" aria-label="游览进度"><button id="speed">1×</button></div>
 <div id="hint" hidden></div>
 <div id="mobile"><div id="pad"><div id="nub"></div></div><button id="fast">快走</button></div>
 <dialog id="info"><h3>橄榄庄园 · 参观指南</h3><p>拖动观察，双指捏合缩放，双指平移模型。底栏可左右滑动，点击房间定位。</p><p>自由探索时用左侧摇杆移动，右侧拖动环顾。电脑用 WASD 移动，↑ ↓ 抬头和低头，← → 左右转向，可同时移动和转向，按住 Shift 快走。沿前门进入，顺楼梯上下楼。点击房间可直接前往。</p><p>一键游览支持暂停、拖动进度、前后站与调速。空格暂停，Esc 退出。游览中点击自由探索可原地接管。</p><button onclick="this.parentNode.close()">知道了</button></dialog>
-<dialog id="xrbox"><h3>沉浸式 VR</h3><p id="support">检测中…</p><p>进入后先看蓝色背景和金色圆环，再进入轻量场景。左摇杆移动，右摇杆左右转向、上下微调视高，右扳机短距传送。A 键开始或暂停导览，B 键返回探索。导览按站点切换，头部可自由观察。用头显系统菜单退出。</p><button id="freeVR" disabled>自由探索</button><button id="autoVR" disabled>定点导览</button><button onclick="this.parentNode.close()">关闭</button></dialog>
+<dialog id="xrbox"><h3>沉浸式 VR</h3><p id="support">检测中…</p><p>进入后先看蓝色背景和金色圆环，再显示头显菜单。左扳机或 X 键打开、关闭菜单。右手柄瞄准后扣扳机，也可用右摇杆选择、A 键确认。左摇杆移动，右摇杆左右转向、上下微调视高，右扳机短距传送。A 键开始或暂停导览，B 键返回探索。导览按站点切换，头部可自由观察。用头显系统菜单退出。</p><button id="freeVR" disabled>自由探索</button><button id="autoVR" disabled>定点导览</button><button onclick="this.parentNode.close()">关闭</button></dialog>
 <style>
 #lensBtn,#lensPanel{position:fixed;right:2%;z-index:6;color:#fff;background:#152f2cf5;border:1px solid #ffffff38;box-shadow:0 4px 20px #10201d30}
 #lensBtn{top:74px;padding:8px 16px}#lensPanel{top:121px;width:min(290px,84vw);padding:15px;border-radius:16px;max-height:calc(100dvh - 230px);overflow:auto;touch-action:pan-y}
@@ -616,9 +616,106 @@ const statusVR=document.createElement('div')
 statusVR.style.cssText='display:none;position:fixed;bottom:145px;left:5%;max-width:85%;z-index:30;padding:12px;background:#173631;color:white;border-radius:12px;pointer-events:none'
 document.body.append(statusVR)
 function report(msg){
- statusVR.textContent='PICO 6.2 · '+msg;statusVR.style.display='block'
+ statusVR.textContent='PICO 6.3 · '+msg;statusVR.style.display='block'
  try{localStorage.setItem('villaPicoLog',statusVR.textContent)}catch{}
 }
+// The panel is rendered in both eyes, in tracking space, at 1.55 m.
+let power=55,pace=1,dwell=7,menuOpen=false,pageVR=0,hot=0,placePanel=true,usingStick=false,menuNode=null,menuPen,menuTex,pointerVR,selectVR=false,locked=false,lastUI='',firstMenu=false
+const skyVR=new T.Color(),waterVR=new T.Color()
+function lighting(){
+ let f=power/100
+ skyVR.setHex(0xa7cde0).multiplyScalar(f*.84)
+ waterVR.setHex(0x318f9d).multiplyScalar(f)
+ if(lite){let l=lite.userData;l.ambient.intensity=1.23*f;l.sun.intensity=.88*f;l.pool.material.color.copy(waterVR)}
+}
+function makePanel(){
+ if(menuNode)return
+ const c=document.createElement('canvas');c.width=1200;c.height=800
+ menuPen=c.getContext('2d');if(!menuPen)throw Error('Canvas 2D')
+ menuTex=new T.CanvasTexture(c);menuTex.encoding=T.sRGBEncoding;menuTex.minFilter=T.LinearFilter;menuTex.generateMipmaps=false
+ menuNode=new T.Mesh(new T.PlaneGeometry(1.92,1.28),new T.MeshBasicMaterial({map:menuTex,transparent:true,depthTest:false,depthWrite:false,toneMapped:false,side:T.DoubleSide}))
+ menuNode.renderOrder=500;menuNode.matrixAutoUpdate=false;menuNode.frustumCulled=false;menuNode.visible=false
+ pointerVR=new T.Mesh(new T.CircleGeometry(.013,20),new T.MeshBasicMaterial({color:0xffcc66,transparent:true,depthWrite:false,depthTest:false,toneMapped:false}))
+ pointerVR.renderOrder=501;pointerVR.visible=false;menuNode.add(pointerVR);lite.add(menuNode)
+}
+function showVR(open){menuOpen=open;placePanel=true;lastUI='';usingStick=false;hot=0;pageVR=0;selectVR=false;if(menuNode)menuNode.visible=open}
+function menuItems(){
+ if(pageVR)return [...stations.map(s=>s.label),'返回菜单','关闭']
+ return ['亮度 −','亮度 +','柔和夜光','恢复默认','降低视高','升高视高','速度 −','速度 +','上一站',vrTour?(vrHold?'继续导览':'暂停导览'):'开始导览','下一站','房间定位','自由探索','回到庭院','退出 VR','关闭菜单']
+}
+function drawPanel(){
+ let ctx=menuPen,items=menuItems(),key=[pageVR,hot,power,vrLift,pace,vrIndex,vrHold,vrTour,usingStick].join('|')
+ if(key===lastUI)return
+ lastUI=key;ctx.fillStyle='#102724';ctx.fillRect(0,0,1200,800)
+ function label(txt,x,y,size,col,align='left'){ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;ctx.font='500 '+size+'px "Microsoft YaHei",sans-serif';ctx.fillText(txt,x,y)}
+ label(pageVR?'选择位置':'橄榄庄园   /   漫游控制',46,56,43,'#f1e0b6')
+ label((vrTour?'导览 · '+stations[vrIndex].label:'自由探索')+'    6.3',1150,56,31,'#abd3c6','right')
+ label('场景亮度 '+power+'%        视高偏移 '+Math.round(vrLift*100)+' cm        移动速度 '+pace.toFixed(2)+'×',46,125,33,'#d6e7df')
+ for(let i=0;i<16;i++){let x=36+i%4*284,y=185+Math.floor(i/4)*130
+ ctx.fillStyle=hot===i?'#ebcd8a':(!pageVR&&i===14?'#593937':i===15?'#33695b':'#244540');ctx.fillRect(x,y,270,114)
+ label(items[i],x+135,y+58,38,hot===i?'#132e28':'#f4f1e5','center')}
+ label('右手柄指向 + 扳机   /   右摇杆选择 + A 确认',46,730,30,'#e8e4d3')
+ label('左扳机或 X 键开关菜单     ·     B 关闭     ·     菜单打开时暂停移动',46,772,26,'#aecac0')
+ menuTex.needsUpdate=true
+}
+function actionVR(i){
+ if(i<0||i>=16)return
+ if(pageVR){
+ if(i===14){pageVR=0;hot=11;return}
+ if(i<stations.length){vrTour=false;vrHold=false;vrTime=0;vrIndex=i;align=true}
+ showVR(false);return}
+ switch(i){
+ case 0:case 1:power=T.MathUtils.clamp(power+(i?10:-10),15,100);break
+ case 2:power=25;break
+ case 3:power=55;vrLift=0;pace=1;break
+ case 4:case 5:vrLift=T.MathUtils.clamp(vrLift+(i===4?-.05:.05),-.35,.45);break
+ case 6:case 7:pace=T.MathUtils.clamp(pace+(i===6?-.25:.25),.5,2);break
+ case 8:case 10:vrIndex=(vrIndex+stations.length+(i===8?-1:1))%stations.length;align=true;vrTime=0;showVR(false);break
+ case 9:if(vrTour)vrHold=!vrHold;else{vrTour=true;vrHold=false;align=true;vrIndex=0;vrTime=0}showVR(false);break
+ case 11:pageVR=1;hot=0;return
+ case 12:vrTour=false;vrHold=false;showVR(false);break
+ case 13:vrTour=false;vrHold=false;align=true;vrIndex=0;showVR(false);break
+ case 14:activeXR.end().catch(()=>{});break
+ case 15:showVR(false);break
+ }
+ lighting()
+}
+let panelLocal=new T.Matrix4(),lastRay=null
+function panelInput(frame,ref,pose,headAngle,local){
+ if(!menuNode)return false
+ let sources=Array.from(activeXR.inputSources),left=sources.find(s=>s.handedness==='left'),right=sources.find(s=>s.handedness==='right')||sources.find(s=>s.handedness==='none')
+ let lp=left?.gamepad,rp=right?.gamepad,down=(p,i)=>!!(p?.buttons[i]?.pressed||p?.buttons[i]?.value>.65)
+ let toggle=edge('menu',down(lp,0)||down(lp,4)||down(lp,5)||down(rp,3))
+ let press=edge('trig',down(rp,0)),a=edge('a',down(rp,4)),b=edge('b',down(rp,5))
+ if(toggle){showVR(!menuOpen);return true}
+ if(!menuOpen){
+ if(a){if(vrTour)vrHold=!vrHold;else{vrTour=true;vrIndex=0;vrHold=false;vrTime=0;align=true}}
+ if(b){vrTour=false;vrHold=false}
+ selectVR=press;return false}
+ if(b){showVR(false);return true}
+ if(placePanel){let direction=new V(0,0,-1).applyQuaternion(new T.Quaternion().copy(pose.transform.orientation))
+ let tilt=T.MathUtils.clamp(Math.asin(T.MathUtils.clamp(direction.y,-1,1)),-.5,.42)-.06
+ panelLocal.makeRotationFromEuler(new T.Euler(tilt,-headAngle,0,'YXZ'))
+ panelLocal.setPosition(new V(0,0,-1.55).applyMatrix4(panelLocal).add(local));placePanel=false;lastRay=null}
+ let ptr=right?.targetRaySpace&&frame.getPose(right.targetRaySpace,ref),tr=ptr?.transform||pose.transform
+ let inv=panelLocal.clone().invert(),o=new V().copy(tr.position).applyMatrix4(inv),d=new V(0,0,-1).applyQuaternion(new T.Quaternion().copy(tr.orientation)).transformDirection(inv)
+ let p=d.z<-.001&&o.z>0?o.addScaledVector(d,-o.z/d.z):null
+ let px=p?(p.x+.96)*625:-1,py=p?(.64-p.y)*625:-1
+ let axes=rp?.axes||[],x=axes.length>=4?axes[2]:axes[0],z=axes.length>=4?axes[3]:axes[1]
+ if(edge('nav',Math.max(Math.abs(x||0),Math.abs(z||0))>.6)){
+ usingStick=true;hot=Math.max(0,hot);hot=(hot+16+(Math.abs(x)>Math.abs(z)?Math.sign(x):4*Math.sign(z)))%16;lastRay=p?.clone()}
+ if(usingStick&&p&&lastRay&&p.distanceTo(lastRay)>.13)usingStick=false
+ if(!usingStick){
+ let col=Math.floor((px-29)/284),row=Math.floor((py-177)/130)
+ hot=col>=0&&col<4&&row>=0&&row<4?row*4+col:-1
+ }
+ pointerVR.visible=!usingStick&&px>=0&&py>=0&&px<1200&&py<800
+ if(pointerVR.visible)pointerVR.position.set(p.x,p.y,.002)
+ if(press||a)actionVR(hot)
+ if(menuOpen)drawPanel()
+ return true
+}
+
 function miniVilla(){
  const scene=new T.Scene(),units={},shapes=[new T.BoxGeometry(),new T.CylinderGeometry(1,1,1,8),new T.IcosahedronGeometry(1,0),new T.CylinderGeometry(.65,1,1,8),new T.BoxGeometry(),new T.CylinderGeometry(.04,1,1,12)]
  const matte=new T.MeshLambertMaterial({side:T.DoubleSide}),matrix=new T.Matrix4(),item=new T.Object3D()
@@ -640,7 +737,7 @@ function miniVilla(){
  mesh.frustumCulled=false;scene.add(mesh)}
  for(let m of G[3].children)if(m.isMesh&&!m.isInstancedMesh){let roof=new T.Mesh(m.geometry,new T.MeshLambertMaterial({color:0x374353,side:T.DoubleSide}));roof.position.copy(m.position).add(G[3].position);scene.add(roof)}
  let water=new T.Mesh(pool.geometry,new T.MeshBasicMaterial({color:0x318f9d}));water.position.copy(pool.position);water.rotation.copy(pool.rotation);scene.add(water)
- scene.add(mark);return scene
+ scene.userData={ambient:scene.children[0],sun:key,pool:water};scene.add(mark);return scene
 }
 function failVR(code,e){
  if(problem)return
@@ -694,7 +791,7 @@ function paintXR(pose,calibrate){
  if(probe&&gl.getParameter(gl.FRAMEBUFFER_BINDING)!==fb)throw Error('bind '+errors(gl))
  r.state.setScissorTest(false);r.state.viewport(new T.Vector4(0,0,w,h))
  r.state.buffers.depth.setMask(true);r.state.buffers.color.setMask(true)
- r.setClearColor(calibrate?0x347cc9:0xa7cde0,1);r.clear(true,true,false)
+ r.setClearColor(calibrate?0x18426c:skyVR,1);r.clear(true,true,false)
  if(probe){let code=errors(gl);if(code)throw Error('clear '+code+' FBO '+hex(gl.checkFramebufferStatus(gl.FRAMEBUFFER))+' '+w+'x'+h)}
  if(calibrate&&frameCount===1){
  let t=pose.transform;ring.position.set(0,0,-1.7).applyQuaternion(new T.Quaternion().copy(t.orientation)).add(new V().copy(t.position));ring.quaternion.copy(t.orientation)}
@@ -725,7 +822,8 @@ function xrTick(now,frame){
  if(frameCount===1){started=now;stage='双眼校准 P'+(profile+1);diagnostic(stage)}
  if(now-started<1500||frameCount<3)paintXR(pose,true)
  else{if(!lite){stage='加载模型';diagnostic(stage);lite=miniVilla()}
- stage='场景绘制 P'+(profile+1);frameVR(dt,frame,pose)
+ stage='场景绘制 P'+(profile+1);if(firstMenu){lighting();makePanel();showVR(true);firstMenu=false}
+ frameVR(dt,frame,pose)
  if(drawn===1)diagnostic(stage+' · '+pose.views.length+' 眼')}
  badFrames=0
  }else if(++missing>240)throw Error('头显定位超时')
@@ -742,7 +840,7 @@ async function beginVR(auto){
  try{
  session=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']})
  activeXR=session;session.addEventListener('end',()=>{if(activeXR===session)restoreVR()},{once:true})
- $('xrbox').close();switchMode('walk');vrLift=0;vrTour=auto;vrHold=false;vrTime=0;vrIndex=0;latched={};align=true
+ $('xrbox').close();switchMode('walk');firstMenu=true;vrLift=0;vrTour=auto;vrHold=false;vrTime=0;vrIndex=0;latched={};align=true
  locate(stations[0].pos,stations[0].focus);vrYaw=yaw
  stage='初始化图层';report(stage)
  watch=setInterval(()=>{if(activeXR===session&&session.visibilityState!=='hidden'&&performance.now()-(lastXR||begin)>11000)failVR(stage,Error('超过 11 秒未收到帧'))},1500)
@@ -756,7 +854,7 @@ async function beginVR(auto){
 }
 
 function restoreVR(){
- clearInterval(watch);activeXR=null;R.setRenderTarget(null);R.autoClear=true;R.shadowMap.enabled=!/Pico|Android/i.test(navigator.userAgent);R.xr.enabled=true
+ clearInterval(watch);showVR(false);firstMenu=false;activeXR=null;R.setRenderTarget(null);R.autoClear=true;R.shadowMap.enabled=!/Pico|Android/i.test(navigator.userAgent);R.xr.enabled=true
  if(legacy)legacy.setRenderTarget(null);xrRenderer=null
  xrTarget=space=layer=null;mark.visible=false;rig.position.set(0,0,0);rig.rotation.set(0,0,0);rig.updateMatrixWorld(true)
  R.shadowMap.needsUpdate=true;view(vrRestore);resize();last=0
@@ -781,28 +879,30 @@ function frameVR(dt,frame,provided){
  let ref=space||R.xr.getReferenceSpace(),pose=provided||(ref&&frame.getViewerPose(ref));if(!pose)return
  let local=new V().copy(pose.transform.position),look=new V(0,0,-1).applyQuaternion(new T.Quaternion().copy(pose.transform.orientation)),headAngle=Math.atan2(look.x,-look.z)
  let jump=false
- if(vrTour&&!vrHold&&(vrTime+=dt)>7){vrTime=0;if(++vrIndex>=stations.length){vrIndex=stations.length-1;vrTour=false}else align=true}
+ let panelBusy=panelInput(frame,ref,pose,headAngle,local)
+ if(!panelBusy&&vrTour&&!vrHold&&(vrTime+=dt)>dwell){vrTime=0;if(++vrIndex>=stations.length){vrIndex=stations.length-1;vrTour=false}else align=true}
  let old=local.clone().applyAxisAngle(new V(0,1,0),-vrYaw).add(rig.position)
- if(!align&&!vrTour&&Math.abs(altitude(level,old.x,old.z)-eye.y)<.23&&clear(level,old.x,old.z)&&Math.hypot(eye.x-old.x,eye.z-old.z)<.22){eye.x=old.x;eye.z=old.z}
+ if(!panelBusy&&!align&&!vrTour&&Math.abs(altitude(level,old.x,old.z)-eye.y)<.23&&clear(level,old.x,old.z)&&Math.hypot(eye.x-old.x,eye.z-old.z)<.22){eye.x=old.x;eye.z=old.z}
  let aim=null
- for(let source of activeXR.inputSources){
+ if(!panelBusy)for(let source of activeXR.inputSources){
  let pad=source.gamepad;if(!pad)continue
  let axes=pad.axes,stickVal=v=>Math.abs(v||0)<.19?0:v,x=stickVal(axes.length>=4?axes[2]:axes[0]),z=stickVal(axes.length>=4?axes[3]:axes[1])
- if(source.handedness==='left'&&!vrTour)drive(x,-z,headAngle+vrYaw,dt*1.37)
+ if(source.handedness==='left'&&!vrTour)drive(x,-z,headAngle+vrYaw,dt*1.37*pace)
  if(source.handedness==='right'||source.handedness==='none'){
  if(edge('lift',Math.abs(z)>.7&&Math.abs(x)<.5))vrLift=T.MathUtils.clamp(vrLift-Math.sign(z)*.1,-.35,.45)
  if(edge('snap',Math.abs(x)>.65))vrYaw+=Math.sign(x)*Math.PI/6
- if(edge('a',!!pad.buttons[4]?.pressed)){if(vrTour)vrHold=!vrHold;else{vrTour=true;vrIndex=0;vrHold=false;vrTime=0;align=true}}
- if(edge('b',!!pad.buttons[5]?.pressed)){vrTour=false;vrHold=false}
- if(!vrTour){let ptr=frame.getPose(source.targetRaySpace,ref)
+ if(!menuNode&&edge('a',!!pad.buttons[4]?.pressed)){if(vrTour)vrHold=!vrHold;else{vrTour=true;vrIndex=0;vrHold=false;vrTime=0;align=true}}
+ if(!menuNode&&edge('b',!!pad.buttons[5]?.pressed)){vrTour=false;vrHold=false}
+ if(!vrTour&&source.targetRaySpace){let ptr=frame.getPose(source.targetRaySpace,ref)
  if(ptr){let q=new T.Quaternion().copy(ptr.transform.orientation),o=new V().copy(ptr.transform.position).applyMatrix4(rig.matrixWorld),d=new V(0,0,-1).applyQuaternion(q).transformDirection(rig.matrixWorld)
- aim=teleport(o,d,eye);jump=edge('trig',!!pad.buttons[0]?.pressed)}}
+ aim=teleport(o,d,eye);jump=menuNode?selectVR:edge('trig',!!pad.buttons[0]?.pressed)}}
  }}
  if(align){let s=stations[vrIndex];locate(s.pos,s.focus);vrYaw=yaw-headAngle;align=false}
  if(jump&&aim){eye.copy(aim);level=vrLevel}
  mark.visible=!!aim&&!vrTour;if(aim)mark.position.copy(aim)
  let offset=local.clone().applyAxisAngle(new V(0,1,0),-vrYaw)
  rig.rotation.y=-vrYaw;eye.y=altitude(level,eye.x,eye.z);rig.position.set(eye.x-offset.x,eye.y+vrLift+offsetY,eye.z-offset.z);rig.updateMatrixWorld(true)
+ if(menuNode&&menuOpen&&!placePanel){menuNode.visible=true;menuNode.matrix.multiplyMatrices(rig.matrixWorld,panelLocal);menuNode.matrixWorldNeedsUpdate=true}
  if(provided)paintXR(pose,false);else R.render(S,C)
 }
 function frame(now,xrFrame){
